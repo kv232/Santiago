@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El Detective de Algoritmos</title>
+    <style>
+        body {
+            background-color: #1b3a1b;
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            line-height: 1.5;
+        }
+        h1, h2, h3 {
+            text-align: center;
+            color: #f5f5dc;
+        }
+        .section {
+            margin: 25px 0;
+            padding: 20px;
+            background-color: #2e4d2e;
+            border-radius: 10px;
+            border: 2px solid #ffffff;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            font-size: 16px;
+            padding: 10px;
+            background-color: #2e4d2e;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            border-radius: 5px;
+            resize: none;
+        }
+        button {
+            background-color: #f5f5dc;
+            color: #1b3a1b;
+            font-weight: bold;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin: 15px auto;
+        }
+        button:hover {
+            background-color: #ffffff;
+        }
+        .output-box {
+            padding: 15px;
+            background-color: #375e37;
+            border: 1px solid #fff;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>El Detective de Algoritmos</h1>
+
+    <div class="section">
+        <h2>Ingresa tu enunciado lógico</h2>
+        <textarea id="inputText" placeholder="Ejemplo: Calcular el factorial de 5..."></textarea>
+        <button onclick="analizar()">Analizar paso a paso</button>
+    </div>
+
+    <div class="section">
+        <h2>Análisis del problema</h2>
+        <div id="analisis" class="output-box">Aquí aparecerá el análisis...</div>
+    </div>
+
+    <div class="section">
+        <h2>Pseudocódigo generado</h2>
+        <div id="pseudocodigo" class="output-box">Aquí aparecerá el pseudocódigo...</div>
+    </div>
+
+    <div class="section">
+        <h2>Prueba de escritorio</h2>
+        <div id="prueba" class="output-box">Aquí aparecerá la prueba de escritorio...</div>
+    </div>
+
+    <script>
+        function analizar() {
+            const texto = document.getElementById("inputText").value.trim();
+
+            if (texto === "") {
+                alert("Por favor ingresa un enunciado.");
+                return;
+            }
+
+            // Análisis básico genérico
+            document.getElementById("analisis").textContent =
+                "El enunciado ingresado fue: " + texto +
+                "\n\nVariables detectadas: variable principal, contador, acumulador (estimado).\nEntradas: depende del problema.\nSalida: resultado final del cálculo.";
+
+            // Pseudocódigo genérico
+            document.getElementById("pseudocodigo").textContent =
+                "INICIO\n" +
+                "  Leer datos necesarios\n" +
+                "  Procesar información según el enunciado: '" + texto + "'\n" +
+                "  Mostrar resultado\n" +
+                "FIN";
+
+            // Prueba de escritorio genérica
+            document.getElementById("prueba").textContent =
+                "Paso 1: Se recibe el enunciado.\n" +
+                "Paso 2: Se identifican variables y datos.\n" +
+                "Paso 3: Se ejecutan los pasos del algoritmo.\n" +
+                "Paso 4: Se obtiene el resultado final.";
+        }
+    </script>
+</body>
+</html>
